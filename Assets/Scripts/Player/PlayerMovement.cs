@@ -8,9 +8,10 @@ public class PlayerMovement : MonoBehaviour
     #region Variables
     [SerializeField] private bool unlockHead;
     [SerializeField] private float speed;
-    [SerializeField, Range(0,1)] private float acceleration;
+    [SerializeField] private float maxSpeed;
+    [SerializeField] private float friction;
+    //[SerializeField, Range(0,1)] private float acceleration;
 
-    //[SerializeField] private float trackSpeed;
     [SerializeField] private bool yInvert = false;
     [SerializeField, Min(0)] private Vector2 InputSensitivity;
     [SerializeField, Min(0)] private float SensitivityDampener;
@@ -20,7 +21,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private GameObject camera;
 
     private EventManager eventManager;
-    private Vector2 moveDirection;
+    private float moveDirection;
     private Vector2 cameraDelta;
     private Vector3 targetAngle;
     private bool cameraBodySync = true;
@@ -66,9 +67,9 @@ public class PlayerMovement : MonoBehaviour
     #region Event Methods
     private void MoveInput(object target)
     {
-        if(target is Vector2 vector)
+        if(target is float val)
         {
-            moveDirection = vector;
+            moveDirection = val;
         }   
     }
 
@@ -92,7 +93,24 @@ public class PlayerMovement : MonoBehaviour
     #region Methods
     private void Movement()
     {
-        
+        Vector2 forwardVector = new Vector2(transform.forward.x, transform.forward.z).normalized;
+
+        Vector2 moveVector = forwardVector * moveDirection * speed * Time.deltaTime;
+
+        rb.AddForce(new Vector3(moveVector.x, 0, moveVector.y), ForceMode.Impulse);
+
+        // Clamp Speed
+        if (Mathf.Abs(rb.linearVelocity.magnitude) > maxSpeed) rb.linearVelocity = rb.linearVelocity.normalized * maxSpeed;
+
+        if (moveDirection == 0)
+        {
+            Vector3 vel = rb.linearVelocity;
+            Vector2 horizontal = new Vector2(vel.x, vel.z);
+
+            horizontal = Vector2.MoveTowards(horizontal, Vector2.zero, friction * Time.deltaTime);
+
+            rb.linearVelocity = new Vector3(horizontal.x, vel.y, horizontal.y);
+        }
     }
 
     private void Camera()

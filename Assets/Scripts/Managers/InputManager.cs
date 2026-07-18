@@ -31,8 +31,8 @@ public class InputManager : MonoBehaviour
 
     private void OnMove(InputValue value)
     {
-        Vector2 vector = value.Get<Vector2>().normalized;
-        eventManager.Publish(EventType.PlayerMove, vector);
+        float val = value.Get<float>();
+        eventManager.Publish(EventType.PlayerMove, val);
     }
 
     private void OnLook(InputValue value)

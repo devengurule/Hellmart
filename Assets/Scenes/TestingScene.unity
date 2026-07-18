@@ -706,12 +706,24 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5367217469052488678, guid: 84d4e4b588ef3e041a49333acd3a7c34, type: 3}
+      propertyPath: speed
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5367217469052488678, guid: 84d4e4b588ef3e041a49333acd3a7c34, type: 3}
       propertyPath: camera
       value: 
       objectReference: {fileID: 40664073}
     - target: {fileID: 5367217469052488678, guid: 84d4e4b588ef3e041a49333acd3a7c34, type: 3}
       propertyPath: yInvert
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5367217469052488678, guid: 84d4e4b588ef3e041a49333acd3a7c34, type: 3}
+      propertyPath: friction
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5367217469052488678, guid: 84d4e4b588ef3e041a49333acd3a7c34, type: 3}
+      propertyPath: maxSpeed
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5367217469052488678, guid: 84d4e4b588ef3e041a49333acd3a7c34, type: 3}
       propertyPath: trackSpeed
